@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace osa3
 {
     internal class Osa3
-    
+
     {
         public static void Main(string[] args)
         {
@@ -67,6 +67,163 @@ namespace osa3
                 isik.andmed();
             }
             Console.WriteLine($"kolmandal kohal on {isikud[2].eesnimi} isik");
+
+            //1 
+            ArvuTöötlus at = new ArvuTöötlus();
+            at.GenereeriRuudud(-100, 100);
+
+            //13
+            {
+                Random rndo = new Random();
+                List<int> arv = new List<int>();
+
+                // Genereerime 20 juhuslikku täisarvu 0-100
+                for (int i = 0; i < 20; i++)
+                {
+                    arv.Add(rndo.Next(0, 101));
+                }
+
+                // Paarisarvude summa - for tsükkel
+                int paarisSumma = 0;
+                for (int i = 0; i < arv.Count; i++)
+                {
+                    if (arv[i] % 2 == 0)
+                    {
+                        paarisSumma = paarisSumma + arv[i];
+                    }
+                }
+
+                // Paaritute keskmine - foreach tsükkel
+                int paarituSumma = 0;
+                int paarituArv = 0;
+                foreach (int arvv in arv)
+                {
+                    if (arvv % 2 != 0)
+                    {
+                        paarituSumma = paarituSumma + arvv;
+                        paarituArv = paarituArv + 1;
+                    }
+                }
+
+                double paarituKeskmine = 0;
+                if (paarituArv > 0)
+                {
+                    paarituKeskmine = (double)paarituSumma / paarituArv;
+                }
+
+                // Suuremad kui 50 - while tsükkel
+                int index = 0;
+                int suuremad = 0;
+                while (index < arv.Count)
+                {
+                    if (arv[index] > 50)
+                    {
+                        suuremad = suuremad + 1;
+                    }
+                    index = index + 1;
+                }
+
+                // Väljasta tulemused
+                Console.WriteLine("Arvud: ");
+                for (int i = 0; i < arv.Count; i++)
+                {
+                    Console.Write(arv[i] + " ");
+                }
+                Console.WriteLine();
+                Console.WriteLine($"Paarisarvude summa:  {paarisSumma}");
+                Console.WriteLine($"Paaritute keskmine: {paarituKeskmine}");
+                Console.WriteLine($"Arvud suuremad kui 50: {suuremad}");
+            }
+
+            //12
+            {
+                int[] numbrid = { 12, 56, 78, 2, 90, 43, 88, 67 };
+
+                int suurim = numbrid[0];
+                int suurimaIndex = 0;
+
+                for (int i = 1; i < numbrid.Length; i++)
+                {
+                    if (numbrid[i] > suurim)
+                    {
+                        suurim = numbrid[i];
+                        suurimaIndex = i;
+                    }
+                }
+
+                Console.WriteLine($"Suurim arv on: {suurim}");
+                Console.WriteLine($"Suurima arvu indeks on: {suurimaIndex}");
+            }
+
+            //2
+            {
+                {
+                    double[] arvud2 = Tekstist_arvud();
+
+                    var tulemus = AnalüüsiArve(arvud2);
+
+                    Console.WriteLine($"Summa: {tulemus.Item1:F2}");
+                    Console.WriteLine($"Keskmine: {tulemus.Item2:F2}");
+                    Console.WriteLine($"Korrutis: {tulemus.Item3:F2}");
+                }
+
+                static double[] Tekstist_arvud()
+                {
+                    Console.WriteLine("Sisesta arvud (tühikuga eraldatud):");
+                    return Array.ConvertAll(Console.ReadLine().Split(' '), double.Parse);
+                }
+
+                static Tuple<double, double, double> AnalüüsiArve(double[] arvud)
+                {
+                    double summa = 0, korrutis = 1;
+                    foreach (var arv in arvud)
+                    {
+                        summa += arv;
+                        korrutis *= arv;
+                    }
+                    double keskmine = arvud.Length > 0 ? summa / arvud.Length : 0;
+                    return Tuple.Create(summa, keskmine, korrutis);
+                }
+            }
+            //3
+            static Tuple<int, double, Inimene, Inimene> 
+            Statistika(List<Inimene> inimesed)
+            {
+                int summa = 0;
+                Inimene vanim = inimesed[0];
+                Inimene noorim = inimesed[0];
+
+                foreach (var i in inimesed)
+                {
+                    summa += i.vanus;
+                    if (i.vanus > vanim.vanus) vanim = i;
+                    if (i.vanus < noorim.vanus) noorim = i;
+                }
+
+                double keskmine = (double)summa / inimesed.Count;
+                return Tuple.Create(summa, keskmine, vanim, noorim);
+            }
+            {
+                List<Inimene> inimesed = new List<Inimene>();
+
+                for (int i = 0; i < 5; i++)
+                {
+                    Console.Write("Nimi: ");
+                    string nimi = Console.ReadLine();
+                    Console.Write("Vanus: ");
+                    int vanus = int.Parse(Console.ReadLine());
+
+                    inimesed.Add(new Inimene { nimi = nimi, vanus = vanus });
+                }
+
+                var stat = Statistika(inimesed);
+
+                Console.WriteLine($"Summa: {stat.Item1}");
+                Console.WriteLine($"Keskmine: {stat.Item2}");
+                Console.WriteLine($"Vanim: {stat.Item3.nimi} ({stat.Item3.vanus})");
+                Console.WriteLine($"Noorim: {stat.Item4.nimi} ({stat.Item4.vanus})");
+            }
+
         }
     }
 }
