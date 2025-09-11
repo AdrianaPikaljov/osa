@@ -229,7 +229,7 @@ namespace osa3
             //string tulemus66 = funkosa3.KuniMarksona(marksona);
             //Console.WriteLine(tulemus66);
 
-
+            //5
             while (true)
             {
                 funkosa3.ArvaArv();
@@ -242,6 +242,25 @@ namespace osa3
                     Console.WriteLine("Mäng läbi. Aitäh mängimast!");
                     break;
                 }
+            }
+            //6
+            {
+                int[] arvud = new int[4];
+
+                Console.WriteLine("Sisesta 4 ühekohalist täisarvu (0-9):");
+
+                for (int i = 0; i < 4; i++)
+                {
+                    Console.Write($"Arv {i + 1}: ");
+                    if (!int.TryParse(Console.ReadLine(), out arvud[i]) || arvud[i] < 0 || arvud[i] > 9)
+                    {
+                        Console.WriteLine("Palun sisesta number 0 kuni 9.");
+                        i--; // Kordame veel kui sisestus oli vale
+                    }
+                }
+
+                int suurim = funkosa3.SuurimNeljarv(arvud);
+                Console.WriteLine($"Suurim neljakohaline arv on: {suurim}");
             }
 
         }  

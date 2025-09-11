@@ -55,6 +55,30 @@ namespace osa3
 
             Console.WriteLine($"Mäng läbi! Õige arv oli {number}.");
             return false;
-        }   
+        }
+        public static int SuurimNeljarv(int[] arvud)
+        {
+            // KontROOOOLL ET ON 4 ARVU JA NEED ON 0-9
+            foreach (int arv in arvud)
+            {
+                if (arv < 0 || arv > 9)
+                {
+                    Console.WriteLine("Viga: Arvud peavad olema vahemikus 0 kuni 9.");
+                }
+            }
+
+            // SORTEERIME NEID KAHANEVAS JARJESTUSES
+            Array.Sort(arvud);
+            Array.Reverse(arvud);
+
+            // KONSTRUEERIME SUURIMA NELJAKOHALISE ARVU
+            int tulemus = 0;
+            foreach (int arv in arvud)
+            {
+                tulemus = tulemus * 10 + arv;
+            }
+
+            return tulemus;
+        }
     }
 }
