@@ -263,6 +263,26 @@ namespace osa3
                 Console.WriteLine($"Suurim neljakohaline arv on: {suurim}");
             }
 
+            {
+                Console.Write("Ridade arv: ");
+                int read = int.Parse(Console.ReadLine());
+
+                Console.Write("Veergude arv: ");
+                int veerud = int.Parse(Console.ReadLine());
+
+                int[,] tabel = funkosa3.GenereeriKorrutustabel(read, veerud);
+
+                Console.Write("Sisesta arv a: "); 
+                int a = int.Parse(Console.ReadLine());
+
+                Console.Write("Sisesta arv b: "); 
+                int b = int.Parse(Console.ReadLine()); // kontrollime kas see on arv voi mitte
+
+                Console.WriteLine($"{a} x {b} = {funkosa3.OtsiTulemus(tabel, a, b)}"); //korrutame kasutaja numbrid
+            }
+
+
+
         }  
     }
 }

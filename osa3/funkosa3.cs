@@ -49,7 +49,7 @@ namespace osa3
                 else
                 {
                     Console.WriteLine("Õige!");
-                    return true;  //OIGE GAME END
+                    return true;  //OIGE GAME END or kusimus kas tahad veel
                 }
             }
 
@@ -79,6 +79,30 @@ namespace osa3
             }
 
             return tulemus;
+
+
         }
+        public static int[,] GenereeriKorrutustabel(int ridadeArv, int veergudeArv)
+        {
+            int[,] tabel = new int[ridadeArv, veergudeArv]; //loome dvyhmernyi massiv dlja veerud i ridad
+
+            for (int i = 1; i <= ridadeArv; i++) // shag 1 i poka ne stanet kak ridade arv
+            {
+                for (int j = 1; j <= veergudeArv; j++) // toze samoe
+                {
+                    tabel[i - 1, j - 1] = i * j; //chto by nachat s null/ korrutame dlja korrutus tabel
+                    Console.Write((i * j).ToString().PadLeft(4)); //probely s leva chto bylo ilus
+                }
+                Console.WriteLine();
+            }
+
+            return tabel;
+        }
+
+        public static int OtsiTulemus(int[,] tabel, int a, int b)
+        {
+            return tabel[a - 1, b - 1]; //s null alustada deb
+        }
+
     }
 }
